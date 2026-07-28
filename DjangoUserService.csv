@@ -1,0 +1,7 @@
+﻿目录 / 文件,核心作用,关键文件说明
+apps/,业务模块,用户 / 文件管理逻辑
+apps/user/,用户管理,注册 / 登录、JWT 生成 / 校验、用户信息 CRUD
+apps/file/,文件管理,头像上传、文件存储、权限控制
+api.md,API 文档,用户服务接口说明（注册、登录、头像上传等）
+manage.py,Django 入口,执行 ORM 迁移、启动服务（runserver 8001）
+.env,环境变量,JWT 密钥、数据库 / Redis/Celery 配置

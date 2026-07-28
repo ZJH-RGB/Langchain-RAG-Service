@@ -1,0 +1,13 @@
+技术名称,核心作用,核心功能,项目中用法
+FastAPI,高性能异步 Web 框架,异步请求处理、自动生成 OpenAPI 文档、类型校验、高并发支持,1. 后端主框架，backend/main.py为入口，通过uvicorn main:app --reload启动；2. router/目录定义所有 API 路由（聊天、笔记、回顾等）；3. 结合 Pydantic（schemas/）做请求 / 响应数据校验；4. 异步处理 RAG 检索、LLM 调用等耗时任务
+LangChain,LLM 应用开发框架,封装 LLM 调用、Agent 智能代理、RAG 流水线、工具扩展,1. agent/agent.py实现 AgentExecutor + 自定义 Tools；2. rag/rag_service.py构建 HyDE + 混合检索的 RAG 流水线；3. prompt/目录封装 8 类提示词模板（标签生成、AI 写作等）；4. 适配阿里云百炼 / Ollama 两种 LLM 调用方式
+ChromaDB,轻量级向量数据库,向量存储 / 检索、持久化、集合管理,1. rag/vector_store.py封装 ChromaDB 操作；2. 分rag_collection（知识库）/notes_collection（笔记）两个集合；3. config/chroma.yaml配置 chunk 大小、重叠度、支持的文档类型；4. 实现笔记 / 文档的向量嵌入与语义检索
+SQLAlchemy,异步 ORM 框架,数据库 CRUD、异步操作、模型映射,1. model/目录定义笔记、对话历史、回顾记录等 ORM 模型；2. 异步连接 MySQL，实现数据的增删改查；3. 与 FastAPI 异步特性适配，避免阻塞
+Django,用户管理专用框架,用户认证、权限控制、Celery 异步任务支持,1. 独立的DjangoUserService/作为用户服务；2. apps/user/实现注册 / 登录 / JWT 生成；3. apps/file/处理头像上传；4. Celery 处理异步任务（配置 Redis 作为 broker）
+MySQL,关系型数据库,结构化数据存储、事务支持,1. 存储对话历史、笔记、回顾记录、用户数据；2. .env配置连接信息（账号、密码、端口）；3. 配合 SQLAlchemy/Django ORM 操作
+Redis,缓存 / 消息队列,缓存热点数据、Celery 消息代理,1. 作为 Celery 的 broker/result backend；2. 缓存向量检索结果、用户会话；3. Django 的缓存存储（REDIS_CACHE_URL）
+DashScope API（阿里云百炼）,云端 LLM 服务,调用 Qwen3-Max 大模型、Qwen3-embedding 嵌入模型,1. LLM_TYPE=ALIYUN时启用；2. .env配置ALIYUN_ACCESS_KEY/BASE_URL；3. 用于聊天、标签生成、AI 写作、向量嵌入
+Ollama,本地 LLM 部署,轻量化运行本地模型,1. LLM_TYPE=OLLAMA时启用；2. .env配置OLLAMA_BASE_URL，启动命令ollama serve；3. qwen3.5:0.8b做联机补全，qwen3-embedding:0.6b做向量嵌入
+Hugging Face（Qwen3-Reranker-0.6B）,检索结果优化,提升 RAG 检索结果相关性,1. rag/reorder_service.py封装模型调用；2. .env配置RERANKER_MODEL_PATH；3. 对 ChromaDB 检索的 Top k 结果重排序
+JWT,身份认证,Token 生成 / 校验、权限隔离,1. .env配置SECRET_KEY/ALGORITHM；2. Django 生成 JWT，FastAPI 校验；3. 实现用户级数据隔离
+Celery,异步任务队列,处理耗时任务,1. DjangoUserService 中处理头像上传、用户数据异步处理；2. 配置任务超时、结果过期时间
