@@ -1,4 +1,4 @@
-# RAG NoteBook— 智能笔记助手
+# RAG NoteBook
 
 <div align="center">
 <a href="https://github.com/RMA-MUN/LangChain-RAG-FastAPI-Service/stargazers">
